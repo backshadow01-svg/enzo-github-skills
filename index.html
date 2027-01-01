@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="ENZO — 116 GitHub skills for creators across 17 categories, each with a 5-star rating from its GitHub star count: top rated, video editing and generation, photo, thumbnails, social posts, prompting, web design, logos, apps, games, animation, audio, Windows software and Blood." />
+<meta name="description" content="ENZO — 126 GitHub skills and MCP servers for creators across 18 categories, each with a 5-star rating from its GitHub star count: top rated, video, photo, thumbnails, social posts, prompting, web, logos, apps, games, animation, audio, Windows software, Blood and MCP servers, plus English guides to add skills and MCP servers in Antigravity, Claude, ChatGPT, Cursor and VS Code." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMDYyQTMzIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgxMjcsMjA5LDE5MiwuNTUpIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI2Ij4KICAgIDxwYXRoIGQ9Ik00NSAzOGMtMi41IDcuNS0yLjUgMTQuNSAwIDIyczIuNSAxNC41IDAgMjIiIHN0cm9rZT0iI0VBRjRGMSIvPgogICAgPHBhdGggZD0iTTQ1IDQwYzYuNS00LjIgMTIgNC4yIDE4LjUgMHMxMiA0LjIgMTYuNSAxIiBzdHJva2U9IiM3RkQxQzAiLz4KICAgIDxwYXRoIGQ9Ik00NSA2MGM1LjUtMy44IDEwIDMuOCAxNS41IDBzMTAgMy44IDE0IDEiIHN0cm9rZT0iIzRGQjNBOSIvPgogICAgPHBhdGggZD0iTTQ1IDgwYzYuNS00LjIgMTIgNC4yIDE4LjUgMHMxMiA0LjIgMTYuNSAxIiBzdHJva2U9IiNFQUY0RjEiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iODQiIGN5PSIzMiIgcj0iMyIgZmlsbD0iI0U0Qzk4RiIvPgo8L3N2Zz4K" />
 <title>ENZO — Free GitHub Skills for Creators</title>
 <script>if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add("low-power");</script>
@@ -1192,6 +1192,50 @@
   @media (prefers-reduced-motion:reduce){.dive-pebble,.dive-icon{transition:none}
     .dive-pebble:hover,.dive-pebble:focus-visible{transform:none}
     .dive-pebble:nth-child(2):hover,.dive-pebble:nth-child(2):focus-visible{transform:translateY(10px)}}
+
+  /* ===== How to Add guides (native accordion, ocean style) ===== */
+  .cat-intro{color:var(--ink-2);font-size:14.5px;line-height:1.65;margin:-4px 2px 16px}
+  .cat-intro a{color:var(--aqua);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .guide-intro{color:var(--ink-2);font-size:14.5px;line-height:1.65;margin:-4px 2px 16px}
+  .guide-intro b{color:var(--ink)}
+  .guides{display:grid;gap:12px}
+  .guide{background:linear-gradient(160deg,rgba(15,66,78,.94),rgba(9,47,57,.96));
+    border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    box-shadow:0 8px 22px rgba(2,20,25,.30)}
+  .guide[open]{border-color:rgba(127,209,192,.45)}
+  .guide summary{display:flex;align-items:center;gap:14px;min-height:56px;
+    padding:14px 18px;cursor:pointer;list-style:none;color:var(--ink)}
+  .guide summary::-webkit-details-marker{display:none}
+  .guide summary:focus-visible{outline:3px solid rgba(127,209,192,.7);outline-offset:-3px;border-radius:22px}
+  .guide-ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+    color:var(--aqua);border:1px solid rgba(127,209,192,.32);
+    background:linear-gradient(150deg,rgba(79,179,169,.22),rgba(10,53,64,.9))}
+  .guide-ic svg{width:21px;height:21px}
+  .guide-titles{flex:1;min-width:0}
+  .guide-titles b{display:block;font-size:16px;font-weight:800;line-height:1.3}
+  .guide-titles small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.4;margin-top:2px}
+  .guide-chev{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(127,209,192,.14);color:var(--aqua);font-size:16px;line-height:1;
+    transition:transform .25s ease}
+  .guide[open ] .guide-chev{transform:rotate(180deg)}
+  .guide-body{padding:2px 20px 20px 74px;color:var(--ink-2);font-size:14.5px;line-height:1.65}
+  .guide-body ol{margin:0;padding-left:20px;display:grid;gap:10px}
+  .guide-body li::marker{color:var(--aqua);font-weight:800}
+  .guide-body b{color:var(--ink)}
+  .guide-body code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;
+    color:var(--aqua);background:rgba(127,209,192,.10);border:1px solid rgba(127,209,192,.22);
+    border-radius:7px;padding:1px 6px;overflow-wrap:anywhere}
+  .guide-body pre{margin-top:12px;padding:14px 16px;border-radius:14px;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;
+    background:rgba(4,26,32,.85);border:1px solid rgba(127,209,192,.22)}
+  .guide-body pre code{background:none;border:none;padding:0;color:#CDEDE4;font-size:12.5px;line-height:1.6}
+  .guide-tip{margin-top:14px;padding:12px 15px;border-radius:14px;font-size:13.5px;
+    background:rgba(228,201,143,.09);border:1px solid rgba(228,201,143,.30);color:#EFE3C4}
+  .guide-tip b{color:var(--sand)}
+  @media (max-width:640px){
+    .guide-body{padding:2px 18px 18px}
+    .guide summary{padding:13px 15px;gap:12px}
+  }
+  @media (prefers-reduced-motion:reduce){.guide-chev{transition:none}}
 </style>
 </head>
 <body>
@@ -1250,11 +1294,11 @@
     <p class="sub">Hand-picked agent skills by <strong>ENZO</strong>, sorted by category — tap any card to open it directly on <strong>GitHub</strong>.</p>
 
     <div class="facts" aria-label="What you get">
-      <div class="fact"><b>116</b><small>GitHub skills</small></div>
-      <div class="fact"><b>17</b><small>Categories</small></div>
+      <div class="fact"><b>126</b><small>GitHub skills</small></div>
+      <div class="fact"><b>18</b><small>Categories</small></div>
       <div class="fact"><b>GitHub</b><small>Direct links</small></div>
     </div>
-    <p class="updated"><span class="pulse" aria-hidden="true"></span>Last updated: 1 Jan 2027 &bull; Ratings checked 1 Jan 2027 &bull; New skills added weekly</p>
+    <p class="updated"><span class="pulse" aria-hidden="true"></span>Last updated: 2 Jan 2027 &bull; MCP ratings checked 2 Jan 2027 &bull; New skills added weekly</p>
   <div class="hero-waves" aria-hidden="true">
       <svg class="wave wave-back" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 62 Q150 14 300 62 T600 62 T900 62 T1200 62 V120 H0 Z" fill="rgba(79,179,169,.16)"/></svg>
       <svg class="wave wave-front" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 74 Q150 30 300 74 T600 74 T900 74 T1200 74 V120 H0 Z" fill="rgba(127,209,192,.13)"/></svg>
@@ -1269,7 +1313,7 @@
     </a>
     <button class="dive-pebble" type="button" id="dive-search">
       <span class="dive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
-      <b>Search skills</b><small>All 116, by name</small>
+      <b>Search skills</b><small>All 126, by name</small>
     </button>
     <button class="dive-pebble" type="button" id="dive-sort" aria-pressed="false">
       <span class="dive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.6l6-.9L12 3.2Z"/></svg></span>
@@ -1323,13 +1367,14 @@
         </div>
       </div>
       <div class="wall-row">
-        <div class="wall-track" style="--dur:54s">
+        <div class="wall-track" style="--dur:60s">
         <div class="wall-group">
         <a class="tile" href="#game-animation"><span class="tile-top"><span class="tile-icon v4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21v-9.5a7 7 0 0 1 14 0V21l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2L5 21Z"/><circle cx="9.4" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="11.5" r=".9" fill="currentColor" stroke="none"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Game Animation</span><span class="tile-count">5 skills</span></a>
         <a class="tile" href="#animation"><span class="tile-top"><span class="tile-icon v2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M11 4l1.6 4.4L17 10l-4.4 1.6L11 16l-1.6-4.4L5 10l4.4-1.6L11 4Z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2ZM5.5 16l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6.6-1.7Z"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Animation</span><span class="tile-count">9 skills</span></a>
         <a class="tile" href="#audio-voice"><span class="tile-top"><span class="tile-icon v3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 15v-2.5a7.5 7.5 0 0 1 15 0V15"/><rect x="3.2" y="14" width="4" height="6.5" rx="1.8"/><rect x="16.8" y="14" width="4" height="6.5" rx="1.8"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Audio &amp; Voice</span><span class="tile-count">4 skills</span></a>
         <a class="tile" href="#windows-software"><span class="tile-top"><span class="tile-icon v1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.4" cy="6.5" r=".8" fill="currentColor" stroke="none"/><circle cx="9.6" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Windows Software</span><span class="tile-count">8 skills</span></a>
         <a class="tile" href="#blood"><span class="tile-top"><span class="tile-icon v4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3s6.2 6.7 6.2 11.1a6.2 6.2 0 0 1-12.4 0C5.8 9.7 12 3 12 3Z"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Blood &amp; Fast Code</span><span class="tile-count">5 skills</span></a>
+        <a class="tile" href="#mcp-servers"><span class="tile-top"><span class="tile-icon v1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 2.8v5.2M15 2.8v5.2M6.5 8h11v3.2a5.5 5.5 0 0 1-11 0V8Z"/><path d="M12 16.7V21"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">MCP Servers</span><span class="tile-count">10 servers</span></a>
         <a class="tile" href="#top-rated"><span class="tile-top"><span class="tile-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.6l6-.9L12 3.2Z"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Highest Rated</span><span class="tile-count">Sort by stars</span></a>
         </div>
         <div class="wall-group" aria-hidden="true">
@@ -1338,6 +1383,7 @@
         <a class="tile" href="#audio-voice" tabindex="-1" aria-hidden="true"><span class="tile-top"><span class="tile-icon v3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 15v-2.5a7.5 7.5 0 0 1 15 0V15"/><rect x="3.2" y="14" width="4" height="6.5" rx="1.8"/><rect x="16.8" y="14" width="4" height="6.5" rx="1.8"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Audio &amp; Voice</span><span class="tile-count">4 skills</span></a>
         <a class="tile" href="#windows-software" tabindex="-1" aria-hidden="true"><span class="tile-top"><span class="tile-icon v1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.4" cy="6.5" r=".8" fill="currentColor" stroke="none"/><circle cx="9.6" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Windows Software</span><span class="tile-count">8 skills</span></a>
         <a class="tile" href="#blood" tabindex="-1" aria-hidden="true"><span class="tile-top"><span class="tile-icon v4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3s6.2 6.7 6.2 11.1a6.2 6.2 0 0 1-12.4 0C5.8 9.7 12 3 12 3Z"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Blood &amp; Fast Code</span><span class="tile-count">5 skills</span></a>
+        <a class="tile" href="#mcp-servers" tabindex="-1" aria-hidden="true"><span class="tile-top"><span class="tile-icon v1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 2.8v5.2M15 2.8v5.2M6.5 8h11v3.2a5.5 5.5 0 0 1-11 0V8Z"/><path d="M12 16.7V21"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">MCP Servers</span><span class="tile-count">10 servers</span></a>
         <a class="tile" href="#top-rated" tabindex="-1" aria-hidden="true"><span class="tile-top"><span class="tile-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.6l6-.9L12 3.2Z"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span><span class="tile-name">Highest Rated</span><span class="tile-count">Sort by stars</span></a>
         </div>
         </div>
@@ -1348,14 +1394,14 @@
   <div class="banner">
     <span class="tag">Start here</span>
     <h2>One tap, straight to GitHub</h2>
-    <p>116 hand-picked skills across 17 categories — starting with the Top Rated on GitHub, then video, photo, thumbnails, social posts, prompting, web, logo, apps, games, animation, audio, Windows software and Blood. Every card shows its 5-star rating and links directly to GitHub.</p>
+    <p>126 hand-picked skills and MCP servers across 18 categories — starting with the Top Rated on GitHub, then video, photo, thumbnails, social posts, prompting, web, logo, apps, games, animation, audio, Windows software, Blood and the new MCP Servers. Every card shows its 5-star rating and links directly to GitHub, and the How to Add guides at the end explain setup in plain English.</p>
   </div>
 
-  <p class="rating-note"><b>★ How ratings work:</b> Ratings are calculated from each repository's GitHub star count (checked 1 Jan 2027) — GitHub itself has no 5-star rating. More GitHub stars = a higher rating out of 5.</p>
+  <p class="rating-note"><b>★ How ratings work:</b> Ratings are calculated from each repository's GitHub star count (checked 1–2 Jan 2027) — GitHub itself has no 5-star rating. More GitHub stars = a higher rating out of 5.</p>
 
   <div class="searchbar" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-    <input id="skill-search" type="search" placeholder="Search skills — try &quot;game&quot;, &quot;logo&quot;, &quot;Windows&quot;…" aria-label="Search skills by name or category" autocomplete="off" />
+    <input id="skill-search" type="search" placeholder="Search skills — try &quot;MCP&quot;, &quot;game&quot;, &quot;logo&quot;…" aria-label="Search skills by name or category" autocomplete="off" />
     <button id="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
   </div>
   <p class="search-status" id="search-status" aria-live="polite"></p>
@@ -1391,6 +1437,8 @@
     <a href="#audio-voice">Audio &amp; Voice</a>
     <a href="#windows-software">Windows &amp; Desktop Software</a>
     <a href="#blood">Blood &amp; Fast Code</a>
+    <a href="#mcp-servers">MCP Servers</a>
+    <a href="#how-to-add">How to Add</a>
   </nav>
 
   <!-- TOP RATED -->
@@ -2268,12 +2316,167 @@
     </div>
   </section>
 
-  <!-- HOW TO USE -->
-  <div class="section-head"><h2>How to use a skill</h2><span>3 steps</span></div>
-  <div class="steps">
-    <div class="step"><span class="n">01</span><div><b>Pick your category</b><p>Video, photo, thumbnails, posts, prompting, web, logo, app, games, animation, audio, Windows software or Blood — start where you create most, or search above.</p></div></div>
-    <div class="step"><span class="n">02</span><div><b>Open it on GitHub</b><p>Tap any card and it opens the skill directly on GitHub, in a new tab.</p></div></div>
-    <div class="step"><span class="n">03</span><div><b>Add it to your agent</b><p>Follow the skill's own instructions to install or copy it into your agent setup.</p></div></div>
+  <!-- MCP SERVERS -->
+  <section class="cat" id="mcp-servers">
+    <div class="cat-head">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.8v5.2M15 2.8v5.2M6.5 8h11v3.2a5.5 5.5 0 0 1-11 0V8Z"/><path d="M12 16.7V21"/></svg></span>
+      <span class="titles"><span class="no">No. 17</span><h2>MCP Servers <span class="new-badge">New</span></h2></span>
+      <span class="count">10 servers</span>
+    </div>
+    <p class="cat-intro">MCP (Model Context Protocol) servers give your agent real tools — a browser, GitHub, Blender, live docs and more. Pick a server below, then follow <a href="#how-to-add">How to Add an MCP Server</a> at the end of this page.</p>
+    <div class="cards">
+      <a class="card" data-stars="99810" href="https://github.com/punkpeye/awesome-mcp-servers" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/></svg></span><h3>Awesome MCP Servers</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">The big community collection of MCP servers — browse by category to find a server for almost any tool or service.</p>
+        <div class="rating" aria-label="Rated 5.0 out of 5, based on 99,810 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:100%">★★★★★</span></span><b>5.0/5</b><span class="gh-stars">★ 99,810 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">punkpeye/awesome-mcp-servers</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="93363" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="7" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></span><h3>Official MCP Reference Servers</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">Reference servers from the MCP team itself, including filesystem, git, memory and fetch examples to learn from.</p>
+        <div class="rating" aria-label="Rated 5.0 out of 5, based on 93,363 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:100%">★★★★★</span></span><b>5.0/5</b><span class="gh-stars">★ 93,363 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">modelcontextprotocol/servers</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="67243" href="https://github.com/upstash/context7" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6.2C10 4.7 7.4 4 4 4v14c3.4 0 6 .7 8 2.2C14 18.7 16.6 18 20 18V4c-3.4 0-6 .7-8 2.2Z"/><path d="M12 6.2v14"/></svg></span><h3>Context7</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">Up-to-date, version-specific library documentation for your AI agent, so it stops guessing old APIs.</p>
+        <div class="rating" aria-label="Rated 5.0 out of 5, based on 67,243 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:100%">★★★★★</span></span><b>5.0/5</b><span class="gh-stars">★ 67,243 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">upstash/context7</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="65111" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M12 3v5.4M20.2 16.5l-4.8-2.7M3.8 16.5l4.8-2.7"/></svg></span><h3>Chrome DevTools MCP</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">Lets a coding agent inspect and debug a live Chrome page: console, network, performance and screenshots.</p>
+        <div class="rating" aria-label="Rated 5.0 out of 5, based on 65,111 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:100%">★★★★★</span></span><b>5.0/5</b><span class="gh-stars">★ 65,111 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">ChromeDevTools/chrome-devtools-mcp</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="43047" href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 2.8 8.5 4.7v9L12 21.2l-8.5-4.7v-9L12 2.8Z"/><path d="m3.5 7.5 8.5 4.7 8.5-4.7M12 12.2v9"/></svg></span><h3>MCP for Blender</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">Control Blender 3D with your LLM — create and edit scenes by chatting. Formerly named Blender MCP.</p>
+        <div class="rating" aria-label="Rated 4.9 out of 5, based on 43,047 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:98%">★★★★★</span></span><b>4.9/5</b><span class="gh-stars">★ 43,047 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">ahujasid/mcp-for-blender</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="41740" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="m10.5 12.2 4.5 2.6-4.5 2.6v-5.2Z"/></svg></span><h3>Playwright MCP</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">Browser automation for agents: open pages, click, type, fill forms and take snapshots with Playwright.</p>
+        <div class="rating" aria-label="Rated 4.9 out of 5, based on 41,740 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:98%">★★★★★</span></span><b>4.9/5</b><span class="gh-stars">★ 41,740 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">microsoft/playwright-mcp</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="35685" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="8" r="2.3"/><path d="M6 7.8v8.4M18 10.3c0 4.2-6.5 3.4-9.5 5.4"/></svg></span><h3>GitHub MCP Server</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">GitHub's official MCP server — let your agent work with repositories, issues and pull requests.</p>
+        <div class="rating" aria-label="Rated 4.9 out of 5, based on 35,685 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:98%">★★★★★</span></span><b>4.9/5</b><span class="gh-stars">★ 35,685 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">github/github-mcp-server</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="32672" href="https://github.com/oraios/serena" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8.2 8.4 6.4 10.5l1.8 2.1M12.8 8.4l1.8 2.1-1.8 2.1"/></svg></span><h3>Serena</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">A coding-agent toolkit with semantic code retrieval and editing — like an IDE for your agent.</p>
+        <div class="rating" aria-label="Rated 4.9 out of 5, based on 32,672 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:98%">★★★★★</span></span><b>4.9/5</b><span class="gh-stars">★ 32,672 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">oraios/serena</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="29201" href="https://github.com/PrefectHQ/fastmcp" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 2.8v4.4M15 2.8v4.4M6.5 7.2h11v2.6a5.5 5.5 0 0 1-11 0V7.2Z"/><path d="m12.8 12.5-2.3 3.4h2l-1 3.6 3.4-4h-2.1l1-3h-1Z"/></svg></span><h3>FastMCP</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">Build your own MCP servers and clients the fast, Pythonic way — turn your own tools into agent tools.</p>
+        <div class="rating" aria-label="Rated 4.9 out of 5, based on 29,201 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:98%">★★★★★</span></span><b>4.9/5</b><span class="gh-stars">★ 29,201 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">PrefectHQ/fastmcp</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+      <a class="card" data-stars="4439" href="https://github.com/wong2/awesome-mcp-servers" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3.5 6 1.8 1.8L8.5 4.6M3.5 12l1.8 1.8 3.2-3.2M3.5 18l1.8 1.8 3.2-3.2M12 6h8.5M12 12h8.5M12 18h8.5"/></svg></span><h3>Awesome MCP Servers — Curated List</h3><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+        <p class="desc">A curated list of Model Context Protocol servers — a second directory to cross-check what's available.</p>
+        <div class="rating" aria-label="Rated 4.6 out of 5, based on 4,439 GitHub stars"><span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fill" style="width:92%">★★★★★</span></span><b>4.6/5</b><span class="gh-stars">★ 4,439 GitHub stars</span></div>
+        <div class="card-foot"><span class="repo">wong2/awesome-mcp-servers</span><span class="open">Open on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW TO ADD -->
+
+  <div class="section-head" id="how-to-add"><h2>How to Add — Skills &amp; MCP Servers</h2><span>English guide</span></div>
+  <p class="guide-intro">No videos needed — here is exactly how to add a skill or an MCP server, step by step. <b>Always follow the README of the repository you picked</b>, because exact folder names and settings can change between versions.</p>
+  <div class="guides">
+
+    <details class="guide" open>
+      <summary><span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z"/><path d="m3.5 12.8 8.5 4.5 8.5-4.5"/></svg></span><span class="guide-titles"><b>How to add a Skill in Antigravity</b><small>Copy the skill folder into your project, or install it globally</small></span><span class="guide-chev" aria-hidden="true">⌄</span></summary>
+      <div class="guide-body">
+        <ol>
+          <li>Open the skill on GitHub and <b>download or clone</b> the repository. Find the skill folder — the one that contains a <code>SKILL.md</code> file.</li>
+          <li><b>For one project:</b> copy that whole folder into <code>.agents/skills/</code> inside your project, so you get <code>.agents/skills/&lt;skill-name&gt;/SKILL.md</code>.</li>
+          <li><b>For every project (global):</b> copy the folder into <code>~/.gemini/config/skills/</code> instead, so you get <code>~/.gemini/config/skills/&lt;skill-name&gt;/SKILL.md</code>.</li>
+          <li>Keep any extra files that came with the skill (scripts, references, templates) inside the same folder — do not copy <code>SKILL.md</code> alone if the folder has more in it.</li>
+          <li><b>Restart Antigravity</b> or reload the workspace, then start a new agent session so the skill is picked up.</li>
+          <li>Ask the agent to use it, for example: <i>“Use the &lt;skill-name&gt; skill to …”</i> Naming the skill helps if it is not chosen automatically.</li>
+        </ol>
+        <p class="guide-tip"><b>Tip:</b> If the skill does not appear, check the folder nesting first — <code>SKILL.md</code> must sit directly inside the skill-name folder, not one level deeper.</p>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6.2C10 4.7 7.4 4 4 4v14c3.4 0 6 .7 8 2.2C14 18.7 16.6 18 20 18V4c-3.4 0-6 .7-8 2.2Z"/><path d="M12 6.2v14"/></svg></span><span class="guide-titles"><b>How to add a Skill in Claude</b><small>Claude Code folders, or upload a skill zip on Claude.ai</small></span><span class="guide-chev" aria-hidden="true">⌄</span></summary>
+      <div class="guide-body">
+        <ol>
+          <li><b>Claude Code — personal (all projects):</b> copy the skill folder (the one containing <code>SKILL.md</code>) into <code>~/.claude/skills/</code>, giving <code>~/.claude/skills/&lt;skill-name&gt;/SKILL.md</code>.</li>
+          <li><b>Claude Code — one project only:</b> copy it into <code>.claude/skills/</code> inside the project instead. This is also how you share a skill with a team through the repo.</li>
+          <li>Start a <b>new Claude Code session</b>. Then either ask naturally (“Use the &lt;skill-name&gt; skill to …”) or invoke it directly with <code>/&lt;skill-name&gt;</code> where slash invocation is supported.</li>
+          <li><b>Claude.ai (web/app):</b> where Skills are available on your plan, open <b>Settings → Capabilities</b> (Skills section) and <b>upload the skill as a .zip</b> containing the skill folder with its <code>SKILL.md</code>. Turn it on, then start a new chat and ask Claude to use it.</li>
+        </ol>
+        <p class="guide-tip"><b>Note:</b> Claude.ai skill upload depends on your plan and workspace settings — if you do not see a Skills section in Settings, use the Claude Code folder method above.</p>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="guide-titles"><b>How to add in ChatGPT</b><small>No SKILL.md install — use a Custom GPT, a Project, or connectors</small></span><span class="guide-chev" aria-hidden="true">⌄</span></summary>
+      <div class="guide-body">
+        <ol>
+          <li>ChatGPT does <b>not</b> install <code>SKILL.md</code> folders directly, so you recreate the skill as instructions instead.</li>
+          <li><b>Custom GPT (where available):</b> choose <b>Create a GPT</b>, open the skill's <code>SKILL.md</code> on GitHub, and paste its essential instructions into the GPT's <b>Instructions</b> box. Upload any reference files the skill needs as <b>Knowledge</b>, test it in the preview, then save.</li>
+          <li><b>Project:</b> create a Project, add the skill instructions to the project's instructions, attach the reference files, and always chat inside that project so the skill applies.</li>
+          <li><b>Tools / MCP:</b> where your plan offers them, open <b>Settings → Connectors</b> (or Apps) and enable the connector you want. A workspace admin may need to allow it first.</li>
+        </ol>
+        <p class="guide-tip"><b>Stay safe:</b> never paste API keys or passwords into a chat or into GPT instructions. Keys belong only in the connector or MCP settings of the app itself.</p>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 2.8v5.2M15 2.8v5.2M6.5 8h11v3.2a5.5 5.5 0 0 1-11 0V8Z"/><path d="M12 16.7V21"/></svg></span><span class="guide-titles"><b>How to add an MCP Server</b><small>Copy the server's config JSON into your app's MCP settings</small></span><span class="guide-chev" aria-hidden="true">⌄</span></summary>
+      <div class="guide-body">
+        <ol>
+          <li>Pick a server from the <a href="#mcp-servers" style="color:var(--aqua);font-weight:800">MCP Servers</a> category above and open its GitHub README. Check what it needs first — for example Node.js, Python, Docker, or an API key.</li>
+          <li>Copy the <b>config JSON example</b> from the README exactly. It usually looks like the example below.</li>
+          <li>Paste it into your app's MCP settings file, <b>merging</b> it into the existing server list — do not delete servers you already have:
+            <br>• <b>Antigravity:</b> <code>mcp_config.json</code> (open it from the MCP servers settings / “View raw config”)
+            <br>• <b>Claude Desktop:</b> <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config)
+            <br>• <b>Cursor:</b> <code>~/.cursor/mcp.json</code> or <code>.cursor/mcp.json</code> in the project
+            <br>• <b>VS Code:</b> <code>.vscode/mcp.json</code> in the project</li>
+          <li>Put API keys in the <code>env</code> part of the config, exactly as the README shows. <b>Never share that file or commit it to GitHub</b> with real keys inside.</li>
+          <li><b>Fully restart the app</b>, then check the MCP / tools list in settings to confirm the server connected. Ask the agent “What tools do you have from &lt;server-name&gt;?” to test it.</li>
+          <li>Approve tool calls carefully — an MCP server can act on your files, browser or accounts, so only add servers you trust.</li>
+        </ol>
+        <pre><code>{
+  "mcpServers": {
+    "server-name": {
+      "command": "npx",
+      "args": ["-y", "package-name-from-readme"],
+      "env": { "API_KEY": "your-key-here" }
+    }
+  }
+}</code></pre>
+        <p class="guide-tip"><b>Example only:</b> always copy the real command, package name and key names from the server's own README — some apps also use a slightly different top-level key (for example VS Code).</p>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary><span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></span><span class="guide-titles"><b>How to add in Cursor / VS Code</b><small>Rules files for skills, mcp.json for MCP servers</small></span><span class="guide-chev" aria-hidden="true">⌄</span></summary>
+      <div class="guide-body">
+        <ol>
+          <li><b>Skill as rules — Cursor:</b> create a rule file such as <code>.cursor/rules/&lt;skill-name&gt;.mdc</code> in your project (or an <code>AGENTS.md</code> at the project root) and paste or adapt the skill's <code>SKILL.md</code> instructions into it.</li>
+          <li><b>Skill as rules — VS Code:</b> put the instructions in <code>.github/muse-instructions.md</code> or an <code>AGENTS.md</code> at the project root, keeping any reference files the skill links to.</li>
+          <li><b>MCP server — Cursor:</b> open <b>Settings → MCP</b> and add the server, or edit <code>~/.cursor/mcp.json</code> (global) / <code>.cursor/mcp.json</code> (project) using the JSON from the server's README.</li>
+          <li><b>MCP server — VS Code:</b> add the server to <code>.vscode/mcp.json</code>, start it from the editor when prompted, and check its tools are enabled in Chat (agent mode).</li>
+          <li><b>Reload the window</b> after editing rules or MCP config, then test with a small task before trusting it with real work.</li>
+        </ol>
+        <p class="guide-tip"><b>Tip:</b> Keep one skill per rules file with a clear name — it makes it easy to turn a skill on or off per project.</p>
+      </div>
+    </details>
+
   </div>
 
   <!-- LICENCE NOTE -->
@@ -2458,7 +2661,7 @@
   /* cinematic motion: scroll reveal + hero parallax (transform/opacity only) */
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    var revealEls = document.querySelectorAll('.cat-head, .card, .section-head, .steps, .note');
+    var revealEls = document.querySelectorAll('.cat-head, .card, .section-head, .guide, .note');
     revealEls.forEach(function(el){
       el.classList.add('reveal');
       el.addEventListener('focusin', function(){
