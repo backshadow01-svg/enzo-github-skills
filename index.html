@@ -717,16 +717,6 @@
   .updated .pulse{background:var(--sage);box-shadow:0 0 0 4px rgba(154,167,140,.16)}
   .updated .pulse::after{border-color:rgba(154,167,140,.5)}
 
-  /* marquee divider */
-  .marquee{overflow:hidden;margin:8px 0 26px;padding:13px 0;
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .marquee-track{display:flex;width:max-content;animation:marqueeMove 30s linear infinite;will-change:transform}
-  .marquee-track span{flex:none;padding-right:14px;font-family:"Playfair Display",serif;font-style:italic;
-    font-size:17px;color:var(--muted);white-space:nowrap}
-  .marquee-track b{color:var(--copper);font-style:normal;font-weight:400;padding:0 4px}
-  @keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* gallery wall: dark stone glass */
   .wall-label{color:var(--ink)} .wall-label span{color:var(--muted)}
@@ -858,9 +848,8 @@
 
   @media (prefers-reduced-motion:reduce){
     body::before{animation:none}
-    .marquee-track,.headline .wi{animation:none!important}
+    .headline .wi{animation:none!important}
     .headline .wi{transform:none}
-    .marquee{-webkit-mask-image:none;mask-image:none}
     .cursor-dot,.cursor-ring{display:none!important}
     .reveal,.cat-head.reveal{opacity:1!important;transform:none!important;clip-path:none!important}
     .card.in .stars-fill{animation:none!important}
@@ -935,8 +924,7 @@
   .cursor-ring{border-color:rgba(127,209,192,.55)}
   .cursor-ring.grow{background:rgba(127,209,192,.08);border-color:rgba(127,209,192,.9)}
 
-  .headline,.cat-head h2,.banner h2,.fact b,.section-head h2,.marquee-track span,
-  .step .n,.cat-head .no,.no-results b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+  .headline,.cat-head h2,.banner h2,.fact b,.section-head h2,  .step .n,.cat-head .no,.no-results b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
   .headline{font-size:clamp(46px,11.5vw,64px);line-height:1.04;letter-spacing:.01em;color:var(--ink)}
   .headline em{color:var(--aqua)}
   .sub{color:var(--ink-2)} .sub strong{color:var(--ink)}
@@ -1007,11 +995,6 @@
   .wave-front{animation:waveDrift 17s linear infinite reverse}
   @keyframes waveDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  /* marquee: slower, calmer */
-  .marquee{border-top-color:var(--line);border-bottom-color:var(--line)}
-  .marquee-track{animation-duration:52s}
-  .marquee-track span{color:var(--muted);font-size:19px}
-  .marquee-track b{color:var(--aqua-deep)}
 
   /* gallery wall: ocean glass */
   .wall-label{color:var(--ink)} .wall-label span{color:var(--muted)}
@@ -1155,7 +1138,6 @@
   .hero-waves .wave{will-change:auto}
   .wall{perspective:none}
   .wall-inner{transform-style:flat}
-  .marquee-track{will-change:auto}
   /* cheaper reveal: translate+fade only, no rotateX/clip-path */
   .reveal{opacity:0;transform:translateY(18px)}
   .reveal.in{animation:riseIn .55s cubic-bezier(.22,.8,.3,1) both;animation-delay:var(--d,0ms)}
@@ -1167,7 +1149,7 @@
   /* JS pauses these when offscreen / tab hidden */
   .anim-paused,.anim-paused *,html.anim-off *,html.anim-off *::before,html.anim-off *::after{animation-play-state:paused!important}
   @media (max-width:900px){
-    .wall,.marquee{-webkit-mask-image:none;mask-image:none}
+    .wall{-webkit-mask-image:none;mask-image:none}
   }
   @media (pointer:coarse){
     body::before{display:none} /* fixed grain layer hurts scroll compositing on phones */
@@ -1178,10 +1160,38 @@
   html.low-power body::before{display:none}
   html.low-power .bubble{display:none}
   html.low-power .banner::after,html.low-power #top-rated .card:first-child::after{display:none}
-  html.low-power .marquee-track{animation-duration:90s}
   html.low-power .wave-back{animation-duration:44s}
   html.low-power .wave-front{animation-duration:32s}
   html.low-power .cursor-dot,html.low-power .cursor-ring{display:none!important}
+
+  /* quick dive: three tappable pebbles on a still wave line */
+  .dive{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 30px;padding-bottom:20px}
+  .dive-pebble{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
+    padding:16px 6px 14px;border-radius:26px 26px 30px 30px;cursor:pointer;color:var(--ink);
+    background:linear-gradient(165deg,rgba(21,79,92,.92),rgba(9,47,57,.9));
+    border:1px solid rgba(127,209,192,.26);
+    box-shadow:0 10px 24px rgba(2,20,25,.36),inset 0 1px 0 rgba(234,244,241,.12);
+    transition:transform .22s ease,border-color .22s ease}
+  .dive-pebble:nth-child(2){transform:translateY(10px)}
+  .dive-pebble:hover,.dive-pebble:focus-visible{transform:translateY(-4px);border-color:rgba(127,209,192,.7)}
+  .dive-pebble:nth-child(2):hover,.dive-pebble:nth-child(2):focus-visible{transform:translateY(5px)}
+  .dive-pebble:active{transform:translateY(0) scale(.98)}
+  .dive-pebble:nth-child(2):active{transform:translateY(10px) scale(.98)}
+  .dive-pebble[aria-pressed="true"]{border-color:rgba(228,201,143,.75);
+    background:linear-gradient(165deg,rgba(52,64,52,.94),rgba(30,48,44,.92))}
+  .dive-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:5px;border-radius:50%;
+    color:var(--aqua);background:rgba(127,209,192,.13);box-shadow:inset 0 0 0 1px rgba(127,209,192,.28);
+    transition:transform .22s ease}
+  .dive-pebble:hover .dive-icon,.dive-pebble:focus-visible .dive-icon{transform:translateY(-3px)}
+  .dive-pebble.gold .dive-icon{color:var(--sand);background:rgba(228,201,143,.15);box-shadow:inset 0 0 0 1px rgba(228,201,143,.4)}
+  .dive-icon svg{width:21px;height:21px}
+  .dive-pebble b{font-size:14px;font-weight:800;line-height:1.2}
+  .dive-pebble small{font-size:11px;font-weight:700;color:var(--muted);line-height:1.3}
+  .dive-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:16px;pointer-events:none}
+  @media (max-width:380px){.dive{gap:8px}.dive-pebble b{font-size:13px}.dive-pebble small{font-size:10.5px}}
+  @media (prefers-reduced-motion:reduce){.dive-pebble,.dive-icon{transition:none}
+    .dive-pebble:hover,.dive-pebble:focus-visible{transform:none}
+    .dive-pebble:nth-child(2):hover,.dive-pebble:nth-child(2):focus-visible{transform:translateY(10px)}}
 </style>
 </head>
 <body>
@@ -1251,12 +1261,22 @@
     </div>
   </header>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Video Editing <b>✦</b> Photo &amp; Thumbnails <b>✦</b> Web Design <b>✦</b> Logo &amp; Brand <b>✦</b> Games <b>✦</b> Animation <b>✦</b> Audio &amp; Voice <b>✦</b> Top Rated on GitHub <b>✦</b>&nbsp;</span>
-      <span>Video Editing <b>✦</b> Photo &amp; Thumbnails <b>✦</b> Web Design <b>✦</b> Logo &amp; Brand <b>✦</b> Games <b>✦</b> Animation <b>✦</b> Audio &amp; Voice <b>✦</b> Top Rated on GitHub <b>✦</b>&nbsp;</span>
-    </div>
-  </div>
+  <!-- QUICK DIVE: tappable shortcuts into the skills -->
+  <nav class="dive" aria-label="Quick shortcuts">
+    <a class="dive-pebble gold" href="#top-rated">
+      <span class="dive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0V4Z"/><path d="M7.5 5.2H4.6a2.9 2.9 0 0 0 3 3.8M16.5 5.2h2.9a2.9 2.9 0 0 1-3 3.8M12 13.5V16M8.8 20.5h6.4M12 16l-1.7 4.5h3.4L12 16Z"/></svg></span>
+      <b>Top Rated</b><small>12 best on GitHub</small>
+    </a>
+    <button class="dive-pebble" type="button" id="dive-search">
+      <span class="dive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+      <b>Search skills</b><small>All 116, by name</small>
+    </button>
+    <button class="dive-pebble" type="button" id="dive-sort" aria-pressed="false">
+      <span class="dive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.6l6-.9L12 3.2Z"/></svg></span>
+      <b>Highest rated</b><small>Sort every list &#9733;</small>
+    </button>
+    <svg class="dive-wave" viewBox="0 0 520 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 12 Q65 2 130 12 T260 12 T390 12 T520 12" fill="none" stroke="rgba(127,209,192,.45)" stroke-width="2" stroke-linecap="round"/><circle cx="130" cy="12" r="3" fill="#7FD1C0"/><circle cx="390" cy="12" r="3" fill="#E4C98F"/></svg>
+  </nav>
 
   <!-- INFINITE GALLERY WALL -->
   <p class="wall-label">Explore the gallery <span>· tap a tile to jump in</span></p>
@@ -2407,6 +2427,34 @@
     });
   }
 
+
+  /* quick dive shortcuts: search focus + highest-rated sort toggle */
+  var diveSearch = document.getElementById('dive-search');
+  if (diveSearch && searchInput) {
+    diveSearch.addEventListener('click', function() {
+      searchInput.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(function() { searchInput.focus({ preventScroll: true }); }, reduceMotion ? 0 : 450);
+    });
+  }
+  var diveSort = document.getElementById('dive-sort');
+  if (diveSort && sortRatedBtn) {
+    diveSort.addEventListener('click', function() {
+      var turningOn = diveSort.getAttribute('aria-pressed') !== 'true';
+      diveSort.setAttribute('aria-pressed', turningOn ? 'true' : 'false');
+      if (turningOn) { sortRatedBtn.click(); }
+      else if (sortDefaultBtn) { sortDefaultBtn.click(); }
+      var target = document.getElementById('top-rated');
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+    /* keep the pebble in sync if the sort toggle below is used instead */
+    [sortRatedBtn, sortDefaultBtn].forEach(function(btn) {
+      if (btn) btn.addEventListener('click', function() {
+        diveSort.setAttribute('aria-pressed',
+          sortRatedBtn.getAttribute('aria-pressed') === 'true' ? 'true' : 'false');
+      });
+    });
+  }
+
   /* cinematic motion: scroll reveal + hero parallax (transform/opacity only) */
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion && 'IntersectionObserver' in window) {
@@ -2617,7 +2665,7 @@
         entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
       });
     }, { rootMargin: '80px 0px' });
-    document.querySelectorAll('.hero, .wall, .marquee, .banner').forEach(function(el) {
+    document.querySelectorAll('.hero, .wall, .banner').forEach(function(el) {
       animIO.observe(el);
     });
   }
