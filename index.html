@@ -1379,6 +1379,124 @@
   @media (min-width:900px) and (prefers-reduced-motion:reduce){
     .jump{scroll-behavior:auto}
   }
+
+  /* ===== Website layout: PC screen fully covered =====
+     Phone (<900px) is untouched: header, chip icons and counts are
+     desktop-only, and every rule below is scoped to min-width:900px. */
+  .site-header{display:none}
+  .jump-ic,.jump-count{display:none}
+  @media (min-width:900px){
+    :root{
+      --content:min(1400px,94vw);
+      --gutter:0px;
+      --header-h:74px;
+      --sticky-top:calc(var(--header-h) + 12px);
+      --search-h:56px;
+      --jump-h:66px;
+      --anchor-offset:calc(var(--sticky-top) + var(--search-h) + 10px + var(--jump-h) + 128px);
+    }
+    .frame{display:none}
+
+    /* sticky website header: wave logo + ENZO name at the top */
+    .site-header{
+      display:block;position:sticky;top:0;z-index:40;
+      background:rgba(5,34,42,.97);
+      border-bottom:1px solid rgba(127,209,192,.22);
+      box-shadow:0 10px 30px rgba(2,20,25,.35);
+    }
+    .site-header-inner{
+      width:var(--content);margin:0 auto;min-height:var(--header-h);
+      display:flex;align-items:center;gap:34px;
+    }
+    .site-brand{display:inline-flex;align-items:center;gap:13px;flex:none;min-height:44px}
+    .site-logo{width:48px;height:48px;flex:none}
+    .site-brand-text{display:flex;flex-direction:column;line-height:1.15}
+    .site-brand-text b{font-size:23px;font-weight:800;letter-spacing:.34em;color:var(--ink)}
+    .site-brand-text small{font-size:11px;font-weight:700;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--aqua);margin-top:3px}
+    .site-nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .site-nav a{
+      display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;
+      border-radius:999px;font-size:14.5px;font-weight:700;color:var(--ink-2);
+      transition:color .2s,background .2s;
+    }
+    .site-nav a:hover,.site-nav a:focus-visible{color:var(--aqua);background:rgba(127,209,192,.12)}
+    .site-pill{
+      flex:none;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#05222A;
+      background:var(--aqua);border-radius:999px;padding:9px 15px;white-space:nowrap;
+    }
+    @media (max-width:1180px){.site-pill{display:none}}
+
+    /* content spans the PC screen — no narrow centred column */
+    .wrap{width:var(--content);max-width:var(--content);padding:0 0 64px}
+    .topbar{display:none} /* replaced by the site header on PC */
+
+    /* hero: full viewport width, fills the first screen under the header */
+    .hero-screen{
+      min-height:calc(100svh - var(--header-h));
+      width:100vw;margin-left:calc(50% - 50vw);
+      padding:10px max(32px,calc((100vw - var(--content)) / 2)) 16px;
+    }
+    .hero{padding:6px 0 64px}
+    .hero-stage{width:min(560px,100%);height:clamp(270px,38svh,390px)}
+    .breath-orb{width:min(500px,44svh)}
+    .enzo-mark{width:clamp(126px,17svh,156px)}
+    .wordmark{font-size:clamp(30px,4.2svh,38px)}
+    .headline{max-width:980px;font-size:clamp(56px,6.4vw,86px)}
+    .sub{max-width:680px;font-size:18px}
+    .updated{max-width:760px}
+
+    /* shortcuts, gallery and banner use the full width */
+    .dive{max-width:1120px;margin:36px auto 40px}
+    .wall{width:100vw;margin-left:calc(50% - 50vw)}
+    .banner{padding:40px 48px 38px}
+    .banner h2{font-size:42px;max-width:640px}
+    .banner p{max-width:900px;font-size:16px}
+    .searchbar{max-width:920px}
+    .no-results{max-width:920px}
+
+    /* Jump to a category: icon + name + count chips, sticky, choosable */
+    .jump-label{font-size:12px;margin:38px 2px 12px}
+    .jump{padding:10px;gap:9px;border-radius:24px}
+    .jump a{
+      display:inline-flex;align-items:center;gap:10px;
+      min-height:48px;padding:8px 14px 8px 9px;font-size:14.5px;
+    }
+    .jump-ic{
+      display:grid;place-items:center;width:34px;height:34px;flex:none;
+      border-radius:50%;color:var(--aqua);
+      background:rgba(127,209,192,.13);
+      box-shadow:inset 0 0 0 1px rgba(127,209,192,.30);
+    }
+    .jump-ic svg{width:18px;height:18px}
+    .jump-count{
+      display:inline-grid;place-items:center;min-width:26px;height:22px;
+      padding:0 7px;border-radius:999px;flex:none;
+      font-size:11.5px;font-weight:800;color:var(--aqua);
+      background:rgba(127,209,192,.14);
+    }
+    .jump a:hover .jump-ic,.jump a:focus-visible .jump-ic{
+      background:var(--aqua);color:#05222A}
+    .jump a.active,.jump a[aria-current="true"]{
+      background:var(--aqua);border-color:var(--aqua);color:#05222A}
+    .jump a.active .jump-ic{background:rgba(5,34,42,.16);color:#05222A;
+      box-shadow:inset 0 0 0 1px rgba(5,34,42,.25)}
+    .jump a.active .jump-count{background:rgba(5,34,42,.16);color:#05222A}
+
+    /* sections and cards spread across the wide screen */
+    .cat{margin-top:64px}
+    .cat-head h2{font-size:38px}
+    .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .steps,.note{max-width:none}
+    .guide-body{padding-left:74px}
+  }
+  @media (min-width:1500px){
+    .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (min-width:900px) and (max-width:1099px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .site-nav a{padding:10px 11px;font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -1387,7 +1505,31 @@
 <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
-<main class="wrap">
+
+<!-- SITE HEADER: logo + name, sticky on PC screens -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="#top" aria-label="ENZO — back to top"><svg class="site-logo" viewBox="0 0 120 120" fill="none" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="60" r="52" stroke="rgba(127,209,192,.55)" stroke-width="2" pathLength="100"/>
+        <circle cx="60" cy="60" r="44" stroke="rgba(234,244,241,.14)" stroke-width="1.4"/>
+        <path d="M44 36c-2.5 8-2.5 16 0 24s2.5 16 0 24" stroke="#EAF4F1" stroke-width="5.5" pathLength="100"/>
+        <path d="M44 38c7-4.5 13 4.5 20 0s13 4.5 18 1" stroke="#7FD1C0" stroke-width="5.5" pathLength="100"/>
+        <path d="M44 60c6-4 11 4 17 0s11 4 15 1" stroke="#4FB3A9" stroke-width="5.5" pathLength="100"/>
+        <path d="M44 82c7-4.5 13 4.5 20 0s13 4.5 18 1" stroke="#EAF4F1" stroke-width="5.5" pathLength="100"/>
+        <circle cx="86" cy="30" r="3" fill="#E4C98F" stroke="none"/>
+        <circle cx="93" cy="41" r="1.8" fill="rgba(127,209,192,.8)" stroke="none"/>
+      </svg><span class="site-brand-text"><b>ENZO</b><small>AI prompts &amp; creative design</small></span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="#top-rated">Top Rated</a>
+      <a href="#video-editing">Categories</a>
+      <a href="#mcp-servers">MCP Servers</a>
+      <a href="#how-to-add">How to Add</a>
+    </nav>
+    <span class="site-pill">137 skills &middot; 20 categories</span>
+  </div>
+</header>
+
+<main class="wrap" id="top">
   <div class="hero-screen">
   <div class="topbar">
     <span class="brand-mini"><svg class="brand-mark" viewBox="0 0 120 120" fill="none" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -1569,27 +1711,27 @@
   <!-- CATEGORY JUMP NAV -->
   <p class="jump-label">Jump to a category</p>
   <nav class="jump" aria-label="Skill categories">
-    <a href="#top-rated">Top Rated</a>
-    <a href="#video-editing">Video Editing</a>
-    <a href="#video-generation">Video Generation</a>
-    <a href="#photo-editing">Photo Editing</a>
-    <a href="#thumbnail-image">Thumbnail &amp; Image</a>
-    <a href="#social-posts">Social Posts</a>
-    <a href="#prompting">Prompting</a>
-    <a href="#web-design">Web Design</a>
-    <a href="#logo-brand">Logo &amp; Brand</a>
-    <a href="#app-design">App Design &amp; Making</a>
-    <a href="#game-development">Game Development</a>
-    <a href="#game-design">Game Design</a>
-    <a href="#game-animation">Game Animation</a>
-    <a href="#animation">Animation</a>
-    <a href="#audio-voice">Audio &amp; Voice</a>
-    <a href="#sound-music">Sound Effects &amp; Music Creation</a>
-    <a href="#motion-graphics">Motion Graphics</a>
-    <a href="#windows-software">Windows &amp; Desktop Software</a>
-    <a href="#blood">Blood &amp; Fast Code</a>
-    <a href="#mcp-servers">MCP Servers</a>
-    <a href="#how-to-add">How to Add</a>
+    <a href="#top-rated"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3.2 4M17 5h3a3 3 0 0 1-3.2 4M12 14v3M8.5 20h7M12 17l-1.8 3h3.6L12 17Z"/></svg></span><span class="jump-name">Top Rated</span><span class="jump-count" aria-hidden="true">12</span></a>
+    <a href="#video-editing"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span><span class="jump-name">Video Editing</span><span class="jump-count" aria-hidden="true">10</span></a>
+    <a href="#video-generation"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 4v16M17 4v16M2.5 9H7M2.5 15H7M17 9h4.5M17 15h4.5"/><polygon points="10.5 9.5 15 12 10.5 14.5" fill="currentColor" stroke="none"/></svg></span><span class="jump-name">Video Generation</span><span class="jump-count" aria-hidden="true">9</span></a>
+    <a href="#photo-editing"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="jump-name">Photo Editing</span><span class="jump-count" aria-hidden="true">6</span></a>
+    <a href="#thumbnail-image"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span><span class="jump-name">Thumbnail &amp; Image</span><span class="jump-count" aria-hidden="true">8</span></a>
+    <a href="#social-posts"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></span><span class="jump-name">Social Posts</span><span class="jump-count" aria-hidden="true">8</span></a>
+    <a href="#prompting"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2m0-12.8-2.2 2.2M7.8 16.2l-2.2 2.2"/><circle cx="12" cy="12" r="3.2"/></svg></span><span class="jump-name">Prompting</span><span class="jump-count" aria-hidden="true">5</span></a>
+    <a href="#web-design"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg></span><span class="jump-name">Web Design</span><span class="jump-count" aria-hidden="true">7</span></a>
+    <a href="#logo-brand"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg></span><span class="jump-name">Logo &amp; Brand</span><span class="jump-count" aria-hidden="true">7</span></a>
+    <a href="#app-design"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="jump-name">App Design &amp; Making</span><span class="jump-count" aria-hidden="true">5</span></a>
+    <a href="#game-development"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.6l-.7 2.6a2.6 2.6 0 0 1-4.4 1.2L15 15.5H9l-1.8 1.9a2.6 2.6 0 0 1-4.4-1.2l-.7-2.6A4.5 4.5 0 0 1 6.5 8Z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.8" cy="11.3" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg></span><span class="jump-name">Game Development</span><span class="jump-count" aria-hidden="true">5</span></a>
+    <a href="#game-design"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"/></svg></span><span class="jump-name">Game Design</span><span class="jump-count" aria-hidden="true">3</span></a>
+    <a href="#game-animation"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20.5v-8a7 7 0 0 1 14 0v8l-2.3-1.9-2.4 1.9-2.3-1.9-2.3 1.9-2.4-1.9L5 20.5Z"/><circle cx="9.5" cy="11" r=".7" fill="currentColor"/><circle cx="14.5" cy="11" r=".7" fill="currentColor"/></svg></span><span class="jump-name">Game Animation</span><span class="jump-count" aria-hidden="true">5</span></a>
+    <a href="#animation"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4.5 19 12 7 19.5 7 4.5" fill="currentColor" stroke="none"/><path d="M3 5v14" stroke-width="2.2"/></svg></span><span class="jump-name">Animation</span><span class="jump-count" aria-hidden="true">8</span></a>
+    <a href="#audio-voice"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span class="jump-name">Audio &amp; Voice</span><span class="jump-count" aria-hidden="true">3</span></a>
+    <a href="#sound-music"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></span><span class="jump-name">Sound Effects &amp; Music Creation</span><span class="jump-count" aria-hidden="true">7</span></a>
+    <a href="#motion-graphics"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10.5 9.2 4.8 2.8-4.8 2.8V9.2Z"/><path d="M6.5 21.5h11"/></svg></span><span class="jump-name">Motion Graphics</span><span class="jump-count" aria-hidden="true">6</span></a>
+    <a href="#windows-software"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M12 9v11"/><circle cx="6.6" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="jump-name">Windows &amp; Desktop Software</span><span class="jump-count" aria-hidden="true">8</span></a>
+    <a href="#blood"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11Z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2 3"/></svg></span><span class="jump-name">Blood &amp; Fast Code</span><span class="jump-count" aria-hidden="true">5</span></a>
+    <a href="#mcp-servers"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.8v5.2M15 2.8v5.2M6.5 8h11v3.2a5.5 5.5 0 0 1-11 0V8Z"/><path d="M12 16.7V21"/></svg></span><span class="jump-name">MCP Servers</span><span class="jump-count" aria-hidden="true">10</span></a>
+    <a href="#how-to-add"><span class="jump-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z"/><path d="m3.5 12.8 8.5 4.5 8.5-4.5"/></svg></span><span class="jump-name">How to Add</span><span class="jump-count" aria-hidden="true">5</span></a>
   </nav>
 
   <!-- TOP RATED -->
