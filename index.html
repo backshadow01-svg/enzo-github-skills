@@ -1244,6 +1244,141 @@
     .guide summary{padding:13px 15px;gap:12px}
   }
   @media (prefers-reduced-motion:reduce){.guide-chev{transition:none}}
+
+  /* ===== PC/desktop screen fit (phone layout untouched) =====
+     Everything in this block is scoped to desktop widths. The phone
+     layout above is exactly as it was. */
+  @media (min-width:900px){
+    :root{
+      --content:1180px;
+      --gutter:32px;
+      --radius-card:22px;
+      --sticky-top:12px;
+      --search-h:56px;
+      --jump-h:64px;
+      --anchor-offset:calc(var(--sticky-top) + var(--search-h) + 10px + var(--jump-h) + 66px);
+    }
+    .wrap{max-width:var(--content);padding:0 var(--gutter) 56px}
+
+    /* hero fills the PC screen: full viewport height, waves edge to
+       edge so corners are never cut by the content column */
+    .hero-screen{
+      display:flex;flex-direction:column;
+      min-height:100vh;min-height:100svh;
+      width:100vw;margin-left:calc(50% - 50vw);
+      padding:20px max(var(--gutter),calc((100vw - (var(--content) - 2 * var(--gutter))) / 2)) 16px;
+    }
+    .topbar{
+      display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+      min-height:38px;margin:0;
+    }
+    .brand-mini{grid-column:2;justify-self:center}
+    .topbar .right{grid-column:3;justify-self:end}
+    .hero{
+      flex:1 1 auto;min-height:0;width:100%;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:8px 0 58px;overflow:visible;
+    }
+    .hero-stage{
+      width:min(480px,100%);height:clamp(250px,36svh,360px);min-height:0;
+      padding:0;display:grid;place-items:center;flex:none;
+    }
+    .breath-orb{width:min(440px,40svh);top:50%}
+    .enzo-mark{width:clamp(112px,16svh,140px);height:auto;aspect-ratio:1}
+    .wordmark{margin-top:14px;font-size:clamp(26px,3.8svh,33px)}
+    .logo-rule{width:min(300px,60%);margin:14px auto 16px;flex:none}
+    .niche{flex:none}
+    .headline{
+      margin:22px 0 12px;max-width:820px;
+      font-size:clamp(48px,7svh,68px);line-height:1.05;
+    }
+    .sub{font-size:17px;line-height:1.6;max-width:560px}
+    .facts{margin:24px 0 16px;flex:none}
+    .fact{padding:0 26px}
+    .fact b{font-size:30px}
+    .updated{margin:0;max-width:640px;text-align:center;line-height:1.55;flex:none}
+    .hero-waves{
+      height:84px;bottom:0;left:50%;right:auto;width:100vw;
+      transform:translateX(-50%);
+    }
+
+    /* quick shortcuts + gallery use the wide screen */
+    .dive{max-width:860px;margin:30px auto 36px}
+    .wall{width:min(1440px,100vw);margin-left:calc(50% - min(720px,50vw))}
+    .banner{padding:36px 42px 34px;border-radius:var(--radius-card)}
+    .banner h2{font-size:38px;max-width:520px}
+    .banner p{font-size:15.5px;max-width:760px}
+    .rating-note{border-radius:18px;padding:14px 20px}
+
+    /* sticky search + sticky Jump-to-category chip bar, stacked */
+    .searchbar{
+      top:var(--sticky-top);z-index:30;min-height:var(--search-h);
+      max-width:780px;margin:30px auto 0;border-radius:999px;
+    }
+    #search-clear{width:44px;height:44px;min-height:44px}
+    .search-status{text-align:center}
+    .sortbar{justify-content:center}
+    .sort-toggle button{min-height:44px}
+    .no-results{max-width:780px;margin-inline:auto;border-radius:var(--radius-card)}
+    .jump-label{margin:34px 2px 10px}
+    .jump{
+      position:sticky;top:calc(var(--sticky-top) + var(--search-h) + 10px);z-index:29;
+      display:flex;flex-wrap:nowrap;gap:8px;
+      padding:9px;margin:0 0 4px;
+      overflow-x:auto;overflow-y:hidden;
+      overscroll-behavior-x:contain;
+      scroll-padding-inline:10px;scroll-snap-type:x proximity;
+      scrollbar-width:none;
+      border:1px solid var(--line);border-radius:var(--radius-card);
+      background:rgba(7,40,49,.97);
+      box-shadow:0 14px 32px rgba(2,20,25,.42);
+    }
+    .jump::-webkit-scrollbar{display:none}
+    .jump a{
+      flex:none;scroll-snap-align:start;white-space:nowrap;
+      min-height:44px;padding:10px 16px;border-radius:999px;
+    }
+    .jump a:hover{transform:none}
+    .jump a.active,.jump a[aria-current="true"]{
+      background:var(--aqua);border-color:var(--aqua);color:#05222A;font-weight:800;
+    }
+    .cat,#how-to-add{scroll-margin-top:var(--anchor-offset)}
+
+    /* cards + guides spread across the wide screen */
+    .cat{margin-top:56px}
+    .cat-head h2{font-size:34px}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{border-radius:var(--radius-card);padding:22px 22px 18px}
+    .guide,.steps,.note{border-radius:var(--radius-card)}
+    .steps,.note{max-width:880px;margin-inline:auto}
+    .note{margin-top:16px}
+    .section-head{flex-wrap:wrap;gap:6px 14px}
+  }
+  @media (min-width:1240px){
+    .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .guides{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+    .guide-featured{grid-column:1 / -1}
+    .guide-body{padding-left:20px}
+    .guide-featured .guide-body{padding-left:74px}
+  }
+  /* short PC screens (e.g. 1366x768): keep the hero on one screen */
+  @media (min-width:900px) and (max-height:820px){
+    .hero-screen{padding-top:14px}
+    .hero{padding-bottom:46px}
+    .hero-stage{height:clamp(218px,33svh,272px)}
+    .breath-orb{width:min(380px,37svh)}
+    .enzo-mark{width:clamp(98px,14.5svh,118px)}
+    .wordmark{margin-top:11px;font-size:clamp(23px,3.5svh,28px)}
+    .logo-rule{margin:11px auto 12px}
+    .headline{margin:17px 0 9px;font-size:clamp(42px,6.6svh,54px)}
+    .sub{font-size:16px;line-height:1.55}
+    .facts{margin:18px 0 12px}
+    .fact b{font-size:27px}
+    .hero-waves{height:64px}
+  }
+  @media (min-width:900px) and (prefers-reduced-motion:reduce){
+    .jump{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
@@ -1253,6 +1388,7 @@
 <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
 <main class="wrap">
+  <div class="hero-screen">
   <div class="topbar">
     <span class="brand-mini"><svg class="brand-mark" viewBox="0 0 120 120" fill="none" stroke-linecap="round" aria-hidden="true" focusable="false">
         <circle cx="60" cy="60" r="52" stroke="rgba(127,209,192,.55)" stroke-width="2" pathLength="100"/>
@@ -1312,6 +1448,7 @@
       <svg class="wave wave-front" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 74 Q150 30 300 74 T600 74 T900 74 T1200 74 V120 H0 Z" fill="rgba(127,209,192,.13)"/></svg>
     </div>
   </header>
+  </div>
 
   <!-- QUICK DIVE: tappable shortcuts into the skills -->
   <nav class="dive" aria-label="Quick shortcuts">
@@ -2786,6 +2923,51 @@
           sortRatedBtn.getAttribute('aria-pressed') === 'true' ? 'true' : 'false');
       });
     });
+  }
+
+  /* sticky Jump-to-category bar: highlight the section in view and
+     keep its chip visible inside the horizontally scrolling bar */
+  var jumpNav = document.querySelector('.jump');
+  if (jumpNav) {
+    /* desktop only: the phone layout and behaviour stay untouched */
+    var jumpDesktop = window.matchMedia('(min-width: 900px)');
+    var jumpLinks = {};
+    jumpNav.querySelectorAll('a[href^="#"]').forEach(function(link) {
+      jumpLinks[link.getAttribute('href').slice(1)] = link;
+      link.addEventListener('click', function() {
+        if (!jumpDesktop.matches) return;
+        if (searchInput.value) { searchInput.value = ''; runSearch(); }
+        setActiveJump(link);
+      });
+    });
+    var jumpReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setActiveJump(link) {
+      if (!jumpDesktop.matches || !link || link.classList.contains('active')) return;
+      jumpNav.querySelectorAll('a.active').forEach(function(a) {
+        a.classList.remove('active');
+        a.removeAttribute('aria-current');
+      });
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'true');
+      var targetLeft = link.offsetLeft - (jumpNav.clientWidth - link.offsetWidth) / 2;
+      jumpNav.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: jumpReduced ? 'auto' : 'smooth'
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var jumpTargets = sections.slice();
+      var howToAdd = document.getElementById('how-to-add');
+      if (howToAdd) jumpTargets.push(howToAdd);
+      var jumpIO = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && jumpLinks[entry.target.id]) {
+            setActiveJump(jumpLinks[entry.target.id]);
+          }
+        });
+      }, { rootMargin: '-32% 0px -58% 0px', threshold: 0 });
+      jumpTargets.forEach(function(el) { jumpIO.observe(el); });
+    }
   }
 
   /* cinematic motion: scroll reveal + hero parallax (transform/opacity only) */
