@@ -1231,6 +1231,14 @@
   .guide-tip{margin-top:14px;padding:12px 15px;border-radius:14px;font-size:13.5px;
     background:rgba(228,201,143,.09);border:1px solid rgba(228,201,143,.30);color:#EFE3C4}
   .guide-tip b{color:var(--sand)}
+  .guide-featured{border-color:rgba(127,209,192,.55)}
+  .guide-start{display:inline-block;vertical-align:2px;margin-left:8px;font-size:9.5px;font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;color:#05222A;background:var(--aqua);
+    padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .guide-body>p{margin-bottom:12px}
+  .guide-subhead{margin:20px 0 10px;font-size:15px;font-weight:800;color:var(--ink);line-height:1.4}
+  .guide-subhead:first-of-type{margin-top:4px}
+  .guide-subhead span{color:var(--aqua)}
   @media (max-width:640px){
     .guide-body{padding:2px 18px 18px}
     .guide summary{padding:13px 15px;gap:12px}
@@ -2391,21 +2399,47 @@
   <!-- HOW TO ADD -->
 
   <div class="section-head" id="how-to-add"><h2>How to Add — Skills &amp; MCP Servers</h2><span>English guide</span></div>
-  <p class="guide-intro">No videos needed — here is exactly how to add a skill or an MCP server, step by step. <b>Always follow the README of the repository you picked</b>, because exact folder names and settings can change between versions.</p>
+  <p class="guide-intro">No videos needed — here is exactly how to add a skill or an MCP server, step by step. <b>Using Google Antigravity? Start with the first guide below</b> — it covers both skills and MCP servers in detail. <b>Always follow the README of the repository you picked</b>, because exact folder names and settings can change between versions.</p>
   <div class="guides">
 
-    <details class="guide" open>
-      <summary><span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z"/><path d="m3.5 12.8 8.5 4.5 8.5-4.5"/></svg></span><span class="guide-titles"><b>How to add a Skill in Antigravity</b><small>Copy the skill folder into your project, or install it globally</small></span><span class="guide-chev" aria-hidden="true">⌄</span></summary>
+    <details class="guide guide-featured" open>
+      <summary><span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z"/><path d="m3.5 12.8 8.5 4.5 8.5-4.5"/></svg></span><span class="guide-titles"><b>How to add in Google Antigravity<span class="guide-start">Start here</span></b><small>Skills and MCP servers in Antigravity — the full step-by-step guide</small></span><span class="guide-chev" aria-hidden="true">⌄</span></summary>
       <div class="guide-body">
+        <p>Google Antigravity can use both kinds of tools on this page: <b>skills</b> (instruction folders with a <code>SKILL.md</code> file) and <b>MCP servers</b> (external tools such as a browser, GitHub or Blender). They are added in two different places, so follow the part you need — <b>A for a skill, B for an MCP server</b>.</p>
+
+        <h3 class="guide-subhead"><span>A.</span> Add a Skill in Google Antigravity</h3>
         <ol>
-          <li>Open the skill on GitHub and <b>download or clone</b> the repository. Find the skill folder — the one that contains a <code>SKILL.md</code> file.</li>
-          <li><b>For one project:</b> copy that whole folder into <code>.agents/skills/</code> inside your project, so you get <code>.agents/skills/&lt;skill-name&gt;/SKILL.md</code>.</li>
-          <li><b>For every project (global):</b> copy the folder into <code>~/.gemini/config/skills/</code> instead, so you get <code>~/.gemini/config/skills/&lt;skill-name&gt;/SKILL.md</code>.</li>
-          <li>Keep any extra files that came with the skill (scripts, references, templates) inside the same folder — do not copy <code>SKILL.md</code> alone if the folder has more in it.</li>
-          <li><b>Restart Antigravity</b> or reload the workspace, then start a new agent session so the skill is picked up.</li>
-          <li>Ask the agent to use it, for example: <i>“Use the &lt;skill-name&gt; skill to …”</i> Naming the skill helps if it is not chosen automatically.</li>
+          <li>Open the skill on GitHub and <b>download or clone</b> the repository. Find the skill folder — the folder that contains a <code>SKILL.md</code> file. Some repositories hold many skills, so pick the one folder you want.</li>
+          <li><b>For one project (workspace):</b> copy that whole folder into <code>.agents/skills/</code> inside your project folder, so the path becomes <code>.agents/skills/&lt;skill-name&gt;/SKILL.md</code>. Create the <code>.agents/skills/</code> folders yourself if they do not exist yet. Use this when the skill belongs to that project only.</li>
+          <li><b>For every project (global):</b> copy the folder into <code>~/.gemini/config/skills/</code> instead, so the path becomes <code>~/.gemini/config/skills/&lt;skill-name&gt;/SKILL.md</code>. Use this when you want the skill available in all your Antigravity projects. On Windows, <code>~</code> means your user home folder.</li>
+          <li>Keep <b>every file that came with the skill</b> (scripts, references, templates, assets) inside the same folder — do not copy <code>SKILL.md</code> alone if the folder contains more.</li>
+          <li><b>Restart Antigravity</b>, or reload the workspace window, then start a <b>new agent session</b> so Antigravity scans the skills folder again. A session that was already open may not see the new skill.</li>
+          <li>Open the <b>Agent panel</b> and ask for the skill by name, for example: <i>“Use the &lt;skill-name&gt; skill to …”</i> Naming it helps when Antigravity does not pick it automatically from your request.</li>
+          <li><b>Verify it was detected:</b> ask the agent <i>“Which skills do you have available?”</i> or give it a small test task the skill is meant for, and confirm it follows the skill's instructions before trusting it with real work.</li>
         </ol>
-        <p class="guide-tip"><b>Tip:</b> If the skill does not appear, check the folder nesting first — <code>SKILL.md</code> must sit directly inside the skill-name folder, not one level deeper.</p>
+        <p class="guide-tip"><b>Skill not showing up?</b> Check the folder nesting first — <code>SKILL.md</code> must sit directly inside the skill-name folder, not one level deeper (for example, not <code>.agents/skills/&lt;skill-name&gt;/&lt;skill-name&gt;/SKILL.md</code>). Then restart Antigravity and start a fresh agent session.</p>
+
+        <h3 class="guide-subhead"><span>B.</span> Add an MCP Server in Google Antigravity</h3>
+        <ol>
+          <li>Pick a server from the <a href="#mcp-servers" style="color:var(--aqua);font-weight:800">MCP Servers</a> category above and open its GitHub README. Check its requirements first — for example Node.js, Python, Docker, or an API key — and install anything it needs.</li>
+          <li>Copy the <b>config JSON example</b> from the server's README exactly. Do not type the command or package name from memory.</li>
+          <li>In Antigravity, open the <b>MCP settings</b> — look for <b>Manage MCP Servers</b>, then choose <b>View raw config</b>. This opens <code>mcp_config.json</code> (typically at <code>~/.gemini/config/mcp_config.json</code>).</li>
+          <li>Paste the server's JSON <b>inside the existing <code>mcpServers</code> section</b>, merging it with any servers you already have — do not delete your other servers, and watch the commas between entries. It should look like the example below.</li>
+          <li>If the server needs an API key, put it in the <code>env</code> part of that server's config, exactly as its README shows. <b>Never share <code>mcp_config.json</code> or commit it to GitHub</b> while it contains real keys.</li>
+          <li><b>Save the file</b>, then restart Antigravity or refresh the MCP servers list so the new server starts.</li>
+          <li><b>Check the tools appear:</b> open <b>Manage MCP Servers</b> again and confirm the server shows as connected with its tools listed. Then test it in the Agent panel, for example: <i>“What tools do you have from &lt;server-name&gt;?”</i></li>
+          <li>Approve tool calls carefully — an MCP server can act on your files, browser or accounts, so only add servers you trust, and review what each call will do before allowing it.</li>
+        </ol>
+        <pre><code>{
+  "mcpServers": {
+    "server-name": {
+      "command": "npx",
+      "args": ["-y", "package-name-from-readme"],
+      "env": { "API_KEY": "your-key-here" }
+    }
+  }
+}</code></pre>
+        <p class="guide-tip"><b>Example only:</b> always copy the real command, package name and key names from the server's own README. If the server fails to connect, re-check the JSON commas and quotes, confirm the required runtime (Node.js / Python / Docker) is installed, then restart Antigravity.</p>
       </div>
     </details>
 
@@ -2442,7 +2476,7 @@
           <li>Pick a server from the <a href="#mcp-servers" style="color:var(--aqua);font-weight:800">MCP Servers</a> category above and open its GitHub README. Check what it needs first — for example Node.js, Python, Docker, or an API key.</li>
           <li>Copy the <b>config JSON example</b> from the README exactly. It usually looks like the example below.</li>
           <li>Paste it into your app's MCP settings file, <b>merging</b> it into the existing server list — do not delete servers you already have:
-            <br>• <b>Antigravity:</b> <code>mcp_config.json</code> (open it from the MCP servers settings / “View raw config”)
+            <br>• <b>Google Antigravity:</b> <code>mcp_config.json</code> — see the detailed <b>“How to add in Google Antigravity”</b> guide at the top of this section (Manage MCP Servers → View raw config)
             <br>• <b>Claude Desktop:</b> <code>claude_desktop_config.json</code> (Settings → Developer → Edit Config)
             <br>• <b>Cursor:</b> <code>~/.cursor/mcp.json</code> or <code>.cursor/mcp.json</code> in the project
             <br>• <b>VS Code:</b> <code>.vscode/mcp.json</code> in the project</li>
